@@ -1,0 +1,3 @@
+include CHANGELOG.md
+include example.py
+recursive-include tests *.json *.py
