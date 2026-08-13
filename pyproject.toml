@@ -3,8 +3,8 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "py-postcode"
-version = "1.0.0"
+name = "py-uk-postcode"
+version = "1.0.2"
 description = "UK postcode validation, parsing, formatting, and text utilities"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -36,7 +36,7 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/area360-uk/py-postcode"
+Homepage = "https://area360.uk/"
 Documentation = "https://github.com/area360-uk/py-postcode#readme"
 Repository = "https://github.com/area360-uk/py-postcode"
 Issues = "https://github.com/area360-uk/py-postcode/issues"

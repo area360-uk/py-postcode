@@ -10,7 +10,7 @@ import re
 from dataclasses import dataclass
 from typing import Literal
 
-__version__ = "1.0.0"
+__version__ = "1.0.2"
 
 DISTRICT_SPLIT_REGEX = re.compile(
     r"^([A-Za-z]{1,2}[0-9])([A-Za-z])$"

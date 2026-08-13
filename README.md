@@ -1,15 +1,20 @@
-# Py Postcode
+<p align="center">
+  <img src="https://raw.githubusercontent.com/area360-uk/py-postcode/main/assets/py-postcode.png" alt="Py UK Postcode" width="100%">
+</p>
+
+# Py UK Postcode
 
 > Validate and parse UK postcodes in Python
 
 [![CI](https://github.com/area360-uk/py-postcode/actions/workflows/ci.yml/badge.svg)](https://github.com/area360-uk/py-postcode/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/py-uk-postcode.svg)](https://pypi.org/project/py-uk-postcode/)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 
 Utility methods for UK postcodes, including validating the shape of a postcode
 and extracting postcode elements such as incodes, outcodes, areas, and
 [more](#definitions).
 
-The implementation is a close Python port of `postcode-js`, whose format rules
+The implementation is a close Python port of [ideal-postcodes/postcode](https://github.com/ideal-postcodes/postcode), whose format rules
 were tested against roughly 1.7 million postcodes from the ONS Postcode
 Directory.
 
@@ -23,10 +28,19 @@ Directory.
 - Correct common `O`/`0` and `I`/`1` input mistakes
 - Fully typed Python API
 
+## Acknowledgments and credits
+
+`py-uk-postcode` is a Python port of the original [ideal-postcodes/postcode](https://github.com/ideal-postcodes/postcode), created
+by Ideal Postcodes and released under the MIT License. The original project's
+API design, implementation, documentation, and test fixtures formed the basis
+of this port.
+
 ## Links
 
 - [GitHub repository](https://github.com/area360-uk/py-postcode)
+- [Package on PyPI](https://pypi.org/project/py-uk-postcode/)
 - [Issue tracker](https://github.com/area360-uk/py-postcode/issues)
+- [Area360](https://area360.uk/)
 - [Postcode element definitions](#definitions)
 - [Notes](#notes)
 
@@ -34,9 +48,40 @@ Directory.
 
 ### Installation
 
+With `pip`:
+
 ```bash
-python -m pip install git+https://github.com/area360-uk/py-postcode.git
+python -m pip install py-uk-postcode
 ```
+
+With `uv`:
+
+```bash
+uv add py-uk-postcode
+```
+
+With Poetry:
+
+```bash
+poetry add py-uk-postcode
+```
+
+With PDM:
+
+```bash
+pdm add py-uk-postcode
+```
+
+With Conda, create or activate an environment and install the package from
+PyPI:
+
+```bash
+conda create --name postcode python=3.14 pip
+conda activate postcode
+python -m pip install py-uk-postcode
+```
+
+The distribution is named `py-uk-postcode`; import it in Python as `postcode`.
 
 ### Validate
 
@@ -225,14 +270,6 @@ bool(POSTCODE_REGEX.match("SW1A 2AA"))  # => True
 The other exports are `AREA_REGEX`, `DISTRICT_SPLIT_REGEX`, `FIXABLE_REGEX`,
 `INCODE_REGEX`, `OUTCODE_REGEX`, `POSTCODE_CORPUS_REGEX`, and `UNIT_REGEX`.
 
-## Migrating from postcode-js
-
-Python-style snake-case names are the primary API. Camel-case aliases matching
-the JavaScript named exports are also available, so `isValid`, `toOutcode`, and
-the other original function names continue to work. Parsed results expose
-`subDistrict` as an alias for `sub_district`, and result objects support
-dictionary-style access and `as_dict()`.
-
 ## Definitions
 
 A UK postcode is made up of an outward code and an inward code. The outward
@@ -269,11 +306,3 @@ python -m build
 MIT
 
 Contains Ordnance Survey Data © Crown Copyright & Database Right.
-
-## Acknowledgments and credits
-
-`py-postcode` is a Python port of the original
-[`postcode-js` repository](https://github.com/ideal-postcodes/postcode), created
-by Ideal Postcodes and released under the MIT License. The original project's
-API design, implementation, documentation, and test fixtures formed the basis
-of this port.
